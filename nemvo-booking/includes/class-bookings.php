@@ -225,7 +225,7 @@ class Bookings {
 					'created_at'   => Plugin::now_mysql(),
 				)
 			);
-			$booking = $inserted ? self::get( (int) $wpdb->insert_id ) : null;
+			$booking  = $inserted ? self::get( (int) $wpdb->insert_id ) : null;
 			if ( ! $booking ) {
 				Log::error(
 					'booking.failed',
