@@ -2,41 +2,41 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nemvo Booking 1.2.5\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nemvo-booking\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T07:22:40+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-14T22:37:18+00:00\n"
+"Project-Id-Version: Nemvo Booking 1.2.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nemvo-booking\n"
 "X-Domain: nemvo-booking\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: nemvo-booking.php
+#: nemvo-booking.php:3
 #: includes/class-privacy.php:72
 msgid "Nemvo Booking"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: nemvo-booking.php
+#: nemvo-booking.php:4
 msgid "https://github.com/nemvoit/nemvo-booking"
 msgstr ""
 
 #. Description of the plugin
-#: nemvo-booking.php
+#: nemvo-booking.php:5
 msgid "Meeting booking with Google Calendar availability, Google Meet links and calendar invitations."
 msgstr ""
 
 #. Author of the plugin
-#: nemvo-booking.php
+#: nemvo-booking.php:9
 msgid "Nemvo"
 msgstr ""
 
 #. Author URI of the plugin
-#: nemvo-booking.php
+#: nemvo-booking.php:10
 msgid "https://nemvo.eu"
 msgstr ""
 
@@ -1029,7 +1029,6 @@ msgstr ""
 msgid "Pick \"%s\" in the block."
 msgstr ""
 
-#. translators: %s: booking page title
 #: includes/admin/class-page-editor.php:490
 msgid "(this booking page)"
 msgstr ""
@@ -1709,53 +1708,61 @@ msgstr ""
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-bookings.php:113
-#: includes/class-bookings.php:347
+#: includes/class-bookings.php:145
+msgid "Several people are booking right now. Please try again in a moment."
+msgstr ""
+
+#: includes/class-bookings.php:154
+msgid "We could not save your booking right now. Please try again in a moment."
+msgstr ""
+
+#: includes/class-bookings.php:200
+#: includes/class-bookings.php:470
 msgid "Sorry, that time is no longer available. Please choose another time."
 msgstr ""
 
-#: includes/class-bookings.php:156
+#: includes/class-bookings.php:252
 msgid "We could not create the meeting right now. Please try again in a moment."
 msgstr ""
 
-#: includes/class-bookings.php:276
+#: includes/class-bookings.php:398
 msgid "This booking has already been cancelled."
 msgstr ""
 
-#: includes/class-bookings.php:279
+#: includes/class-bookings.php:401
 msgid "This meeting has already started and can no longer be cancelled."
 msgstr ""
 
-#: includes/class-bookings.php:313
+#: includes/class-bookings.php:435
 msgid "an administrator"
 msgstr ""
 
-#: includes/class-bookings.php:313
+#: includes/class-bookings.php:435
 msgid "the booker"
 msgstr ""
 
-#: includes/class-bookings.php:336
+#: includes/class-bookings.php:458
 #: includes/class-frontend.php:324
 msgid "This meeting can no longer be rescheduled."
 msgstr ""
 
-#: includes/class-bookings.php:339
+#: includes/class-bookings.php:461
 msgid "Please choose a different time."
 msgstr ""
 
-#: includes/class-bookings.php:373
+#: includes/class-bookings.php:482
 msgid "We could not move the meeting right now. Please try again in a moment."
 msgstr ""
 
-#: includes/class-bookings.php:433
+#: includes/class-bookings.php:561
 msgid "(deleted)"
 msgstr ""
 
-#: includes/class-bookings.php:484
+#: includes/class-bookings.php:612
 msgid "Yes"
 msgstr ""
 
-#: includes/class-bookings.php:484
+#: includes/class-bookings.php:612
 msgid "No"
 msgstr ""
 
@@ -2009,7 +2016,6 @@ msgstr ""
 msgid "The request was invalid or has expired. Please try again."
 msgstr ""
 
-#. translators: %s: error message
 #: includes/class-google.php:165
 #, php-format
 msgid "Google returned an error: %s"
@@ -2168,7 +2174,6 @@ msgstr ""
 msgid "Photos of the people you can book may be loaded from Gravatar, a service run by Automattic, which then receives your IP address."
 msgstr ""
 
-#. translators: %d: number of days
 #: includes/class-privacy.php:70
 #, php-format
 msgid "Booking details are deleted %d days after the meeting."

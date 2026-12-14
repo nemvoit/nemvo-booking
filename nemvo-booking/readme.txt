@@ -2,9 +2,9 @@
 Contributors: fpoller
 Tags: booking, appointments, scheduling, google calendar, google meet
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -183,6 +183,11 @@ The actions `nemvo_booking_created`, `nemvo_booking_rescheduled`, `nemvo_booking
 
 == Changelog ==
 
+= 1.2.6 =
+* Fixed: when two visitors booked the same time while the site was slow, both could get it. A booking that can't get its turn within 15 seconds is now refused with "Several people are booking right now. Please try again in a moment." instead of going ahead unchecked. The same goes for moving a meeting.
+* If the meeting was created in Google Calendar but the booking could not be saved, the meeting is deleted again and the visitor is asked to try again, so no host is left with a meeting the site doesn't know about. Moving a meeting likewise puts it back at its old time. Both are written to the log.
+* Tested up to WordPress 7.2.
+
 = 1.2.5 =
 * Fixed: a host with a public holiday calendar (such as "Holidays in Sweden") ticked under "Check for conflicts" was reported as not working, with a new warning, log entry and alert email again and again. Google doesn't share busy times for its holiday and birthday calendars, so they can no longer be ticked and are ignored if they were. Public holidays still close booking pages through Settings → Public holidays.
 * When some of a host's checked calendars can't be read, the warning stays until they can, instead of being cleared and raised again on every availability lookup.
@@ -215,6 +220,9 @@ The actions `nemvo_booking_created`, `nemvo_booking_rescheduled`, `nemvo_booking
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.2.6 =
+Prevents double bookings when two visitors book the same time while the site is slow.
 
 = 1.2.5 =
 Fixes repeated "Cannot read calendar(s)" warnings and alert emails for hosts with a public holiday calendar ticked.

@@ -30,6 +30,9 @@ class Bookings {
 	/** Reschedule link parameter in emails sent before 1.2.2; still accepted. */
 	const LEGACY_RESCHEDULE_PARAM = 'nb_reschedule';
 
+	/** Seconds a booking waits for another one that is being saved (see lock()). */
+	const LOCK_WAIT = 15;
+
 	/**
 	 * A booking by ID.
 	 *
@@ -84,10 +87,92 @@ class Bookings {
 	 *
 	 * @param int   $id   Booking ID.
 	 * @param array $data Column => value.
+	 * @return int|false Rows changed, or false when the database refused the update.
 	 */
 	public static function update( int $id, array $data ) {
 		global $wpdb;
-		$wpdb->update( Plugin::table( 'bookings' ), $data, array( 'id' => $id ) );
+		return $wpdb->update( Plugin::table( 'bookings' ), $data, array( 'id' => $id ) );
+	}
+
+	/**
+	 * Takes the site's booking lock (a MySQL named lock, released when the connection ends), waiting at
+	 * most LOCK_WAIT seconds. Creating and moving bookings happen under it, so two visitors can't both
+	 * see a time as free and both book it.
+	 *
+	 * @return bool Whether this request now holds the lock.
+	 */
+	private static function lock(): bool {
+		global $wpdb;
+		return '1' === (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', self::lock_name(), self::LOCK_WAIT ) );
+	}
+
+	/**
+	 * Releases the booking lock taken by lock().
+	 */
+	private static function unlock() {
+		global $wpdb;
+		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', self::lock_name() ) );
+	}
+
+	/**
+	 * Name of the booking lock: one per site, so a multisite network's sites don't wait for each other.
+	 *
+	 * @return string
+	 */
+	private static function lock_name(): string {
+		return 'nemvo_booking_' . get_current_blog_id();
+	}
+
+	/**
+	 * The answer when the booking lock could not be taken: nothing was checked or changed, and the
+	 * visitor is asked to try again.
+	 *
+	 * @param string $what     'create' or 'reschedule', for the log.
+	 * @param int    $booking  Booking ID when moving one, else 0.
+	 * @return \WP_Error
+	 */
+	private static function busy( string $what, int $booking = 0 ): \WP_Error {
+		Log::warning(
+			'booking.busy',
+			sprintf(
+				'create' === $what
+					? 'A booking was refused because another booking was still being saved after %d seconds. The visitor was asked to try again.'
+					: 'Moving a booking was refused because another booking was still being saved after %d seconds. The visitor was asked to try again.',
+				self::LOCK_WAIT
+			),
+			$booking ? array( 'booking_id' => $booking ) : array()
+		);
+		return new \WP_Error( 'busy', __( 'Several people are booking right now. Please try again in a moment.', 'nemvo-booking' ), array( 'status' => 503 ) );
+	}
+
+	/**
+	 * The answer when the site's database could not save a booking or its new time.
+	 *
+	 * @return \WP_Error
+	 */
+	private static function save_failed(): \WP_Error {
+		return new \WP_Error( 'save_failed', __( 'We could not save your booking right now. Please try again in a moment.', 'nemvo-booking' ), array( 'status' => 500 ) );
+	}
+
+	/**
+	 * Start and end of a Google Calendar event, for moving one.
+	 *
+	 * @param int    $start    Start (Unix timestamp).
+	 * @param int    $end      End (Unix timestamp).
+	 * @param string $timezone Time zone of the booking page.
+	 * @return array
+	 */
+	private static function event_times( int $start, int $end, string $timezone ): array {
+		return array(
+			'start' => array(
+				'dateTime' => Google::rfc3339( $start ),
+				'timeZone' => $timezone,
+			),
+			'end'   => array(
+				'dateTime' => Google::rfc3339( $end ),
+				'timeZone' => $timezone,
+			),
+		);
 	}
 
 	/**
@@ -103,10 +188,12 @@ class Bookings {
 
 		$start    = (int) $input['start'];
 		$duration = (int) $input['duration'];
-		$lock     = 'nemvo_booking_' . get_current_blog_id();
 
-		// Serialize bookings so two visitors can't grab the same host at the same time.
-		$wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 15)', $lock ) );
+		// Serialize bookings so two visitors can't grab the same host at the same time. Only confirmed
+		// bookings count as busy, so the lock is what keeps the next request out until this one is done.
+		if ( ! self::lock() ) {
+			return self::busy( 'create' );
+		}
 		try {
 			Availability::flush_local_cache();
 			if ( ! Availability::is_available( $cfg, $duration, $start ) ) {
@@ -116,7 +203,7 @@ class Bookings {
 			$team      = Pages::hosts( $cfg );
 			$organizer = $team[0];
 
-			$wpdb->insert(
+			$inserted = $wpdb->insert(
 				Plugin::table( 'bookings' ),
 				array(
 					'page_id'      => $cfg['id'],
@@ -138,10 +225,19 @@ class Bookings {
 					'created_at'   => Plugin::now_mysql(),
 				)
 			);
-			$booking = self::get( (int) $wpdb->insert_id );
+			$booking = $inserted ? self::get( (int) $wpdb->insert_id ) : null;
+			if ( ! $booking ) {
+				Log::error(
+					'booking.failed',
+					sprintf( 'Could not save the booking for %s (%s), so no meeting was created: %s', $input['answers']['name'], $input['answers']['email'], $wpdb->last_error ? $wpdb->last_error : 'unknown database error' ),
+					array( 'employee_id' => $organizer['id'] )
+				);
+				return self::save_failed();
+			}
 
-			$calendar = Employees::target_calendar( $organizer );
-			$event    = Google::create_event( $organizer, $calendar, self::event_body( $booking, $cfg, $team ), 'google' === Settings::get( 'invite_mode' ) );
+			$calendar     = Employees::target_calendar( $organizer );
+			$google_sends = 'google' === Settings::get( 'invite_mode' );
+			$event        = Google::create_event( $organizer, $calendar, self::event_body( $booking, $cfg, $team ), $google_sends );
 
 			if ( is_wp_error( $event ) ) {
 				self::update( $booking['id'], array( 'status' => 'failed' ) );
@@ -156,7 +252,7 @@ class Bookings {
 				return new \WP_Error( 'google_failed', __( 'We could not create the meeting right now. Please try again in a moment.', 'nemvo-booking' ), array( 'status' => 502 ) );
 			}
 
-			self::update(
+			$confirmed = self::update(
 				$booking['id'],
 				array(
 					'status'      => 'confirmed',
@@ -166,8 +262,34 @@ class Bookings {
 					'meet_link'   => Google::meet_link( $event ),
 				)
 			);
+
+			if ( false === $confirmed ) {
+				// The meeting exists in Google, but the site could not record it: a booking it doesn't
+				// know about would block the host without anyone being able to cancel or move it. Take
+				// the meeting back out of the calendar and let the visitor try again.
+				$db_error = $wpdb->last_error ? $wpdb->last_error : 'unknown database error';
+				$deleted  = empty( $event['id'] ) ? new \WP_Error( 'no_event', 'Google returned no event ID.' ) : Google::delete_event( $organizer, $calendar, $event['id'], $google_sends );
+				self::update( $booking['id'], array( 'status' => 'failed' ) );
+				Log::error(
+					'booking.failed',
+					sprintf(
+						'Created the Google Calendar event for %1$s (%2$s) but could not save the booking: %3$s. %4$s',
+						$booking['name'],
+						$booking['email'],
+						$db_error,
+						is_wp_error( $deleted )
+							? sprintf( 'Could not delete the event again (%1$s): remove "%2$s" on %3$s from %4$s\'s calendar by hand.', $deleted->get_error_message(), $event['summary'] ?? '', wp_date( 'Y-m-d H:i', $start, Plugin::timezone( $cfg['timezone'] ) ), $organizer['name'] )
+							: 'The event was deleted again.'
+					),
+					array(
+						'booking_id'  => $booking['id'],
+						'employee_id' => $organizer['id'],
+					)
+				);
+				return self::save_failed();
+			}
 		} finally {
-			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
+			self::unlock();
 		}
 
 		$booking = self::get( $booking['id'] );
@@ -339,33 +461,20 @@ class Bookings {
 			return new \WP_Error( 'same_time', __( 'Please choose a different time.', 'nemvo-booking' ), array( 'status' => 400 ) );
 		}
 
-		$lock = 'nemvo_booking_' . get_current_blog_id();
-		$wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 15)', $lock ) );
+		if ( ! self::lock() ) {
+			return self::busy( 'reschedule', $booking['id'] );
+		}
 		try {
 			Availability::flush_local_cache();
 			if ( ! Availability::is_available( $cfg, (int) $booking['duration'], $start, $booking['id'] ) ) {
 				return new \WP_Error( 'slot_unavailable', __( 'Sorry, that time is no longer available. Please choose another time.', 'nemvo-booking' ), array( 'status' => 409 ) );
 			}
 
-			$organizer = Employees::get( $booking['organizer_id'] );
-			$end       = $start + (int) $booking['duration'] * MINUTE_IN_SECONDS;
-			$patched   = $organizer && $booking['event_id']
-				? Google::patch_event(
-					$organizer,
-					$booking['calendar_id'],
-					$booking['event_id'],
-					array(
-						'start' => array(
-							'dateTime' => Google::rfc3339( $start ),
-							'timeZone' => $cfg['timezone'],
-						),
-						'end'   => array(
-							'dateTime' => Google::rfc3339( $end ),
-							'timeZone' => $cfg['timezone'],
-						),
-					),
-					'google' === Settings::get( 'invite_mode' )
-				)
+			$organizer    = Employees::get( $booking['organizer_id'] );
+			$end          = $start + (int) $booking['duration'] * MINUTE_IN_SECONDS;
+			$google_sends = 'google' === Settings::get( 'invite_mode' );
+			$patched      = $organizer && $booking['event_id']
+				? Google::patch_event( $organizer, $booking['calendar_id'], $booking['event_id'], self::event_times( $start, $end, $cfg['timezone'] ), $google_sends )
 				: new \WP_Error( 'no_event', 'The booking has no Google Calendar event.' );
 
 			if ( is_wp_error( $patched ) ) {
@@ -373,7 +482,7 @@ class Bookings {
 				return new \WP_Error( 'google_failed', __( 'We could not move the meeting right now. Please try again in a moment.', 'nemvo-booking' ), array( 'status' => 502 ) );
 			}
 
-			self::update(
+			$saved = self::update(
 				$booking['id'],
 				array(
 					'start_utc' => Plugin::to_mysql( $start ),
@@ -381,8 +490,27 @@ class Bookings {
 					'sequence'  => $booking['sequence'] + 1,
 				)
 			);
+
+			if ( false === $saved ) {
+				// Google has the new time but the site still has the old one: move the event back, so
+				// the calendar, the emails and the booker's links keep agreeing.
+				$db_error = $wpdb->last_error ? $wpdb->last_error : 'unknown database error';
+				$back     = Google::patch_event( $organizer, $booking['calendar_id'], $booking['event_id'], self::event_times( $booking['start'], $booking['end'], $cfg['timezone'] ), $google_sends );
+				Log::error(
+					'booking.reschedule_failed',
+					sprintf(
+						'Moved the Google Calendar event but could not save the new time: %1$s. %2$s',
+						$db_error,
+						is_wp_error( $back )
+							? sprintf( 'Could not move the event back either (%1$s): it is now at %2$s in the calendar but at %3$s here. Move it back by hand.', $back->get_error_message(), wp_date( 'Y-m-d H:i', $start, Plugin::timezone( $cfg['timezone'] ) ), wp_date( 'Y-m-d H:i', $booking['start'], Plugin::timezone( $cfg['timezone'] ) ) )
+							: 'The event was moved back to its old time.'
+					),
+					array( 'booking_id' => $booking['id'] )
+				);
+				return self::save_failed();
+			}
 		} finally {
-			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
+			self::unlock();
 		}
 
 		$old                  = $booking['start'];

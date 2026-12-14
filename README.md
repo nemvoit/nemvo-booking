@@ -293,6 +293,13 @@ nemvo-booking/
 
 ## Changelog
 
+### 1.2.6
+
+- `Bookings::create()` and `Bookings::reschedule()` now check the result of `GET_LOCK`. Before, a lock that timed out (15 s, `Bookings::LOCK_WAIT`) was ignored and the availability check and calendar write ran anyway; since only `confirmed` bookings count as busy, two requests for one slot could both succeed. Now the request gets `503 busy` and nothing is checked or written (log event `booking.busy`). `RELEASE_LOCK` runs only when the lock was taken.
+- The `pending` insert is checked; a failed insert stops before Google is called (`500 save_failed`).
+- If the event was created but the booking couldn't be set to `confirmed`, the event is deleted again and the booking marked `failed`; if a moved event's new time can't be saved, the event is moved back. Both log `booking.failed` / `booking.reschedule_failed`, including what to fix by hand when Google refuses the undo. `Bookings::update()` returns `$wpdb->update()`'s result.
+- Tested up to WordPress 7.2.
+
 ### 1.2.5
 
 - Google's free/busy API answers `notFound` for its own read-only calendars (`…#holiday@group.v.calendar.google.com`, birthdays and other `…@group.v.calendar.google.com` IDs), and their events are transparent anyway. New `Google::has_busy_times()`; `Employees::busy_calendars()` and `Accounts::busy_calendars()` drop such IDs (stored selections are ignored without a migration), saving drops them, and the Employees screen shows a disabled checkbox with a pointer to Settings → Public holidays.
