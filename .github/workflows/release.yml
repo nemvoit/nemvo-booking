@@ -17,7 +17,7 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: version
         name: Check the tag matches the plugin version
         run: |
@@ -30,7 +30,7 @@ jobs:
       - run: ./build.sh
       - name: Release notes from readme.txt
         run: awk -v v="= ${{ steps.version.outputs.version }} =" '$0 == v { f = 1; next } /^=/ { f = 0 } f' nemvo-booking/readme.txt > notes.md
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: Nemvo Booking ${{ steps.version.outputs.version }}
           body_path: notes.md
@@ -43,7 +43,7 @@ jobs:
     if: vars.WPORG_DEPLOY == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: 10up/action-wordpress-plugin-deploy@stable
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
