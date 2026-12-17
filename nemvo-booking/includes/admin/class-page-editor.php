@@ -291,7 +291,7 @@ class Page_Editor {
 						printf(
 							/* translators: %s: link to the Employees page */
 							esc_html__( 'Each host\'s photo is set under %s. Hosts without a photo use their profile picture from Gravatar, if avatars are switched on under Settings → Discussion, or are left out.', 'nemvo-booking' ),
-							'<a href="' . esc_url( admin_url( 'admin.php?page=nemvo-booking-employees' ) ) . '">' . esc_html__( 'Bookings → Employees', 'nemvo-booking' ) . '</a>'
+							'<a href="' . esc_url( admin_url( 'admin.php?page=nemvo-booking-employees' ) ) . '">' . esc_html__( 'Nemvo Booking → Employees', 'nemvo-booking' ) . '</a>'
 						);
 						?>
 					</p>
@@ -300,7 +300,7 @@ class Page_Editor {
 		</table>
 
 		<h4><?php esc_html_e( 'Questions', 'nemvo-booking' ); ?></h4>
-		<p class="description"><?php esc_html_e( 'The visitor fills these in after picking a time. Answers are shown in the calendar event, the emails and under Bookings. Name and email are always required. The key is used as a placeholder in emails, e.g. {company}.', 'nemvo-booking' ); ?></p>
+		<p class="description"><?php esc_html_e( 'The visitor fills these in after picking a time. Answers are shown in the calendar event, the emails and under Nemvo Booking → Bookings. Name and email are always required. The key is used as a placeholder in emails, e.g. {company}.', 'nemvo-booking' ); ?></p>
 		<table class="widefat nb-fields">
 			<thead>
 				<tr>

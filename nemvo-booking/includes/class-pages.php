@@ -35,7 +35,7 @@ class Pages {
 
 	/**
 	 * Registers the booking page post type. It is private (no public URLs) and managed under
-	 * Bookings → Booking pages with the plugin's capability.
+	 * Nemvo Booking → Booking pages with the plugin's capability.
 	 */
 	public static function register() {
 		$cap = Plugin::capability();

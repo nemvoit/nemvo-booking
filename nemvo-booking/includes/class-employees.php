@@ -374,7 +374,7 @@ class Employees {
 		/* translators: %s: employee name */
 		$html .= esc_html( sprintf( __( '%s opens this link, signs in with Google and clicks Allow. The link works for 7 days:', 'nemvo-booking' ), $employee['name'] ) ) . '<br>';
 		$html .= '<a href="' . esc_url( $link ) . '">' . esc_html( $link ) . '</a></p>';
-		$html .= '<p>' . esc_html__( 'An administrator can also reconnect in wp-admin:', 'nemvo-booking' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=nemvo-booking-employees&edit=' . $employee['id'] ) ) . '">' . esc_html__( 'Bookings → Employees', 'nemvo-booking' ) . '</a></p>';
+		$html .= '<p>' . esc_html__( 'An administrator can also reconnect in wp-admin:', 'nemvo-booking' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=nemvo-booking-employees&edit=' . $employee['id'] ) ) . '">' . esc_html__( 'Nemvo Booking → Employees', 'nemvo-booking' ) . '</a></p>';
 		$html .= '<p style="color:#6b7280;font-size:13px">' . esc_html__( 'Common causes: the Google password was changed, access was removed in the Google account settings, the Google Cloud app is still in "Testing" mode (access expires after 7 days), or a selected calendar was deleted or is no longer shared.', 'nemvo-booking' ) . '</p>';
 
 		$recipients = array_filter( array_map( 'trim', explode( ',', (string) Settings::get( 'alert_email' ) ) ) );
@@ -442,7 +442,7 @@ class Employees {
 	}
 
 	/**
-	 * The photo chosen under Bookings → Employees.
+	 * The photo chosen under Nemvo Booking → Employees.
 	 *
 	 * @param array $employee Employee.
 	 * @return string Thumbnail URL, or ''.

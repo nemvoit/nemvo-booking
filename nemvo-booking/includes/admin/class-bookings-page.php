@@ -16,7 +16,7 @@ use NemvoBooking\Plugin;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Bookings → Bookings: the list of bookings and the booking detail screen.
+ * Nemvo Booking → Bookings: the list of bookings and the booking detail screen.
  */
 class Bookings_Page {
 

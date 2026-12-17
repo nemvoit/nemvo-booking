@@ -31,7 +31,7 @@
 					label: selected ? __('Booking page', 'nemvo-booking') + ': ' + selected.title : __('Booking page', 'nemvo-booking'),
 					instructions: pages.length
 						? __('The booking calendar is shown on the published page.', 'nemvo-booking')
-						: __('Create a booking page under Bookings → Booking pages first.', 'nemvo-booking')
+						: __('Create a booking page under Nemvo Booking → Booking pages first.', 'nemvo-booking')
 				},
 					pages.length ? el(wp.components.SelectControl, {
 						value: props.attributes.pageId,

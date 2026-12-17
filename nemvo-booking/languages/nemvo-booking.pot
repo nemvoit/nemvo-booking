@@ -8,14 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T22:37:18+00:00\n"
-"Project-Id-Version: Nemvo Booking 1.2.6\n"
+"POT-Creation-Date: 2026-12-17T01:57:26+00:00\n"
+"Project-Id-Version: Nemvo Booking 1.2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nemvo-booking\n"
 "X-Domain: nemvo-booking\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: nemvo-booking.php:3
+#: includes/admin/class-admin.php:59
 #: includes/class-privacy.php:72
 msgid "Nemvo Booking"
 msgstr ""
@@ -40,7 +41,6 @@ msgstr ""
 msgid "https://nemvo.eu"
 msgstr ""
 
-#: includes/admin/class-admin.php:59
 #: includes/admin/class-admin.php:60
 #: includes/admin/class-bookings-page.php:72
 #: includes/class-privacy.php:122
@@ -890,7 +890,7 @@ msgstr ""
 #: includes/admin/class-page-editor.php:294
 #: includes/admin/class-settings-page.php:314
 #: includes/class-employees.php:377
-msgid "Bookings → Employees"
+msgid "Nemvo Booking → Employees"
 msgstr ""
 
 #: includes/admin/class-page-editor.php:302
@@ -898,7 +898,7 @@ msgid "Questions"
 msgstr ""
 
 #: includes/admin/class-page-editor.php:303
-msgid "The visitor fills these in after picking a time. Answers are shown in the calendar event, the emails and under Bookings. Name and email are always required. The key is used as a placeholder in emails, e.g. {company}."
+msgid "The visitor fills these in after picking a time. Answers are shown in the calendar event, the emails and under Nemvo Booking → Bookings. Name and email are always required. The key is used as a placeholder in emails, e.g. {company}."
 msgstr ""
 
 #: includes/admin/class-page-editor.php:307
@@ -2614,5 +2614,5 @@ msgid "The booking calendar is shown on the published page."
 msgstr ""
 
 #: assets/js/block.js:34
-msgid "Create a booking page under Bookings → Booking pages first."
+msgid "Create a booking page under Nemvo Booking → Booking pages first."
 msgstr ""

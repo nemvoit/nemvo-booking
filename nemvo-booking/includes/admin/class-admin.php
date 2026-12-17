@@ -56,7 +56,7 @@ class Admin {
 	 * Adds the Bookings menu.
 	 */
 	public static function menu() {
-		add_menu_page( __( 'Bookings', 'nemvo-booking' ), __( 'Bookings', 'nemvo-booking' ), Plugin::capability(), self::SLUG, array( Bookings_Page::class, 'render' ), 'dashicons-calendar-alt', 26 );
+		add_menu_page( __( 'Nemvo Booking', 'nemvo-booking' ), __( 'Nemvo Booking', 'nemvo-booking' ), Plugin::capability(), self::SLUG, array( Bookings_Page::class, 'render' ), 'dashicons-calendar-alt', 26 );
 		add_submenu_page( self::SLUG, __( 'Bookings', 'nemvo-booking' ), __( 'Bookings', 'nemvo-booking' ), Plugin::capability(), self::SLUG, array( Bookings_Page::class, 'render' ) );
 	}
 

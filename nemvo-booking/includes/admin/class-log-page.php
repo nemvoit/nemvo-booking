@@ -13,12 +13,12 @@ use NemvoBooking\Plugin;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Bookings → History log.
+ * Nemvo Booking → History log.
  */
 class Log_Page {
 
 	/**
-	 * Renders Bookings → History log.
+	 * Renders Nemvo Booking → History log.
 	 */
 	public static function render() {
 		// phpcs:disable WordPress.Security.NonceVerification

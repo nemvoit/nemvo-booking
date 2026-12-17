@@ -17,7 +17,7 @@ use NemvoBooking\Plugin;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Bookings → Employees: adding employees and connecting their Google Calendars.
+ * Nemvo Booking → Employees: adding employees and connecting their Google Calendars.
  */
 class Employees_Page {
 
@@ -88,7 +88,7 @@ class Employees_Page {
 	}
 
 	/**
-	 * Renders Bookings → Employees: the list, or one employee when edit is set.
+	 * Renders Nemvo Booking → Employees: the list, or one employee when edit is set.
 	 */
 	public static function render() {
 		$edit = isset( $_GET['edit'] ) ? Employees::get( absint( $_GET['edit'] ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification

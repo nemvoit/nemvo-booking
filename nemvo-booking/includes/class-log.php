@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 /**
- * History log stored in its own table and shown under Bookings → Log.
+ * History log stored in its own table and shown under Nemvo Booking → Log.
  */
 class Log {
 

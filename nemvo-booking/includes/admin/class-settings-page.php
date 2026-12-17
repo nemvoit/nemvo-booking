@@ -20,7 +20,7 @@ use NemvoBooking\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Bookings → Settings.
+ * Nemvo Booking → Settings.
  */
 class Settings_Page {
 
@@ -197,7 +197,7 @@ class Settings_Page {
 	}
 
 	/**
-	 * Renders Bookings → Settings.
+	 * Renders Nemvo Booking → Settings.
 	 */
 	public static function render() {
 		$s         = Settings::all();
@@ -311,7 +311,7 @@ class Settings_Page {
 								printf(
 									/* translators: %s: link to the Employees page */
 									esc_html__( 'Go to %s, add the employee and either click "Connect Google Calendar" (if you can sign in to their Google account) or click "Create connect link" and send the link to the employee. They sign in, approve access and are done – no WordPress account needed.', 'nemvo-booking' ),
-									'<a href="' . esc_url( admin_url( 'admin.php?page=nemvo-booking-employees' ) ) . '">' . esc_html__( 'Bookings → Employees', 'nemvo-booking' ) . '</a>'
+									'<a href="' . esc_url( admin_url( 'admin.php?page=nemvo-booking-employees' ) ) . '">' . esc_html__( 'Nemvo Booking → Employees', 'nemvo-booking' ) . '</a>'
 								);
 								?>
 							</li>

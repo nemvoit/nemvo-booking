@@ -47,9 +47,9 @@ Download `nemvo-booking-<version>.zip` from the [latest release](https://github.
 
 Then:
 
-1. Go to **Bookings → Settings** and follow the step-by-step guide to connect the site to Google. You create a free OAuth client in Google Cloud and paste in its Client ID and secret.
-2. Under **Bookings → Employees**, add the people visitors can book, connect their calendars and optionally choose a photo.
-3. Under **Bookings → Booking pages**, create a booking page.
+1. Go to **Nemvo Booking → Settings** and follow the step-by-step guide to connect the site to Google. You create a free OAuth client in Google Cloud and paste in its Client ID and secret.
+2. Under **Nemvo Booking → Employees**, add the people visitors can book, connect their calendars and optionally choose a photo.
+3. Under **Nemvo Booking → Booking pages**, create a booking page.
 4. Add the **Booking page** block to a page, or use the shortcode `[nemvo_booking id="123"]`.
 
 Google only accepts `https://` redirect addresses, so the site needs HTTPS (`http://localhost` also works, for testing). The guide for running Cap with Docker and Valkey is in Settings, under *Spam and abuse protection*.
@@ -98,7 +98,7 @@ The widget is styled with CSS custom properties (tokens). Restyle it from your t
 
 No `!important` is needed, and it works whatever order the stylesheets load in: the defaults have zero specificity (`:where(.nb-booking)`), so any `.nb-booking` rule wins. Set the tokens on `.nb-booking` itself, not on `:root` or `body`. The widget declares its defaults on `.nb-booking`, so values set on an ancestor don't reach it.
 
-The **Accent color** setting (Bookings → Settings) sets `--nb-accent` at the same zero specificity, so a theme rule still overrides it. Emails always use the setting.
+The **Accent color** setting (Nemvo Booking → Settings) sets `--nb-accent` at the same zero specificity, so a theme rule still overrides it. Emails always use the setting.
 
 ### Filled vs. text and outline states
 
@@ -293,6 +293,10 @@ nemvo-booking/
 
 ## Changelog
 
+### 1.2.7
+
+- Top-level admin menu renamed to *Nemvo Booking* (was *Bookings*); menu slug `nemvo-booking` unchanged, the Bookings list stays its first submenu. Docs and texts that name a menu path use *Nemvo Booking*.
+
 ### 1.2.6
 
 - `Bookings::create()` and `Bookings::reschedule()` now check the result of `GET_LOCK`. Before, a lock that timed out (15 s, `Bookings::LOCK_WAIT`) was ignored and the availability check and calendar write ran anyway; since only `confirmed` bookings count as busy, two requests for one slot could both succeed. Now the request gets `503 busy` and nothing is checked or written (log event `booking.busy`). `RELEASE_LOCK` runs only when the lock was taken.
@@ -307,7 +311,7 @@ nemvo-booking/
 
 ### 1.2.4
 
-- Other Google accounts per host, checked for conflicts only: new table `{prefix}nemvo_booking_accounts` (database version 5, created by `dbDelta()` on update; nothing else moves) and class `NemvoBooking\Accounts`. Added under Bookings → Employees with "Add another Google account" or a 7-day link (`?action=nemvo_booking_connect&…&add=1`). The consent screen asks only for `calendar.freebusy` + `calendar.calendarlist.readonly`, with `prompt=select_account consent` and no login hint.
+- Other Google accounts per host, checked for conflicts only: new table `{prefix}nemvo_booking_accounts` (database version 5, created by `dbDelta()` on update; nothing else moves) and class `NemvoBooking\Accounts`. Added under Nemvo Booking → Employees with "Add another Google account" or a 7-day link (`?action=nemvo_booking_connect&…&add=1`). The consent screen asks only for `calendar.freebusy` + `calendar.calendarlist.readonly`, with `prompt=select_account consent` and no login hint.
 - `Google::free_busy()` merges the main account and every extra account. If any of them can't be read, the host counts as unavailable (as with a broken main connection), and the extra account gets its own error, alert email (with an add-account link) and wp-admin warning.
 - Removing an account, deleting or disconnecting a host, and uninstalling revoke the token at Google, except when the same Google account is still connected elsewhere on the site (Google revokes the whole grant).
 - Alert emails reuse a connect link that is still valid for at least a day, so two alerts don't invalidate each other's links.

@@ -1,7 +1,7 @@
 <?php
 /**
  * Removes all plugin data when the plugin is deleted, but only on sites where "Delete all
- * bookings, employees, booking pages, log and settings" is ticked under Bookings → Settings.
+ * bookings, employees, booking pages, log and settings" is ticked under Nemvo Booking → Settings.
  * On a multisite network every site is checked.
  *
  * @package NemvoBooking

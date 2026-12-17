@@ -4,7 +4,7 @@ Tags: booking, appointments, scheduling, google calendar, google meet
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -90,14 +90,14 @@ Google's [Terms of Service](https://policies.google.com/terms), [Privacy Policy]
 
 Only used when avatars are switched on under Settings → Discussion (WordPress's own setting).
 
-* **On booking pages:** a host without a photo chosen under Bookings → Employees is shown with their Gravatar, if they have one, when *Show the hosts' photos* is on for the booking page. The visitor's browser then loads the image from gravatar.com, which receives the visitor's IP address and a hash of the host's email address.
+* **On booking pages:** a host without a photo chosen under Nemvo Booking → Employees is shown with their Gravatar, if they have one, when *Show the hosts' photos* is on for the booking page. The visitor's browser then loads the image from gravatar.com, which receives the visitor's IP address and a hash of the host's email address.
 * **In wp-admin:** the employee list, the employee screen and the host list of a booking page show the Gravatar of hosts without a chosen photo. The admin's browser loads it from gravatar.com. With avatars switched off, a placeholder that comes with the plugin is shown instead and nothing is loaded from Gravatar.
 
 See Automattic's [Terms of Service](https://wordpress.com/tos/) and [Privacy Policy](https://automattic.com/privacy/).
 
 = Cap (your own server, optional) =
 
-Cap is a proof-of-work CAPTCHA that you run yourself; it is off until you set it up under Bookings → Settings. When it is on:
+Cap is a proof-of-work CAPTCHA that you run yourself; it is off until you set it up under Nemvo Booking → Settings. When it is on:
 
 * The visitor's browser fetches a puzzle and redeems the solution. By default it does so through your site (REST API), and WordPress passes the requests on to your Cap server together with the visitor's IP address, so Cap can limit repeated requests. If you enter a public Cap address, the browser talks to your Cap server directly.
 * With "instrumentation challenges" on for the site key (Cap's default), your Cap server also sends a small script that the widget runs in a sandboxed frame in the visitor's browser to check that it is a real browser. The frame is isolated from your page (it can't read the page, its cookies or storage), and its result goes back to your Cap server only. Because of this isolation, Cap site keys that block automated clicks and typing, score behavior with blocking on, or block AI agents reject solves with `instr_isolated`; leave those options off for the key you use here.
@@ -125,9 +125,9 @@ All other code is in the plugin in readable form, without a build step.
 == Installation ==
 
 1. Install the plugin from **Plugins → Add New Plugin** and activate it. Or upload the zip under **Plugins → Add New Plugin → Upload Plugin**.
-2. Go to **Bookings → Settings** and follow the step-by-step guide to connect the site to Google. You create a free OAuth client in Google Cloud and paste in its Client ID and secret. It takes about ten minutes, and you only do it once.
-3. Under **Bookings → Employees**, add the people visitors can book and connect their Google Calendars.
-4. Under **Bookings → Booking pages**, create a booking page and choose its hosts, meeting lengths and opening hours.
+2. Go to **Nemvo Booking → Settings** and follow the step-by-step guide to connect the site to Google. You create a free OAuth client in Google Cloud and paste in its Client ID and secret. It takes about ten minutes, and you only do it once.
+3. Under **Nemvo Booking → Employees**, add the people visitors can book and connect their Google Calendars.
+4. Under **Nemvo Booking → Booking pages**, create a booking page and choose its hosts, meeting lengths and opening hours.
 5. Edit a page, add the **Booking page** block and pick your booking page. In the classic editor, page builders and widgets, use the shortcode shown on the booking page instead.
 
 The site needs HTTPS, because Google only accepts https:// redirect addresses (`http://localhost` also works, for testing).
@@ -152,11 +152,11 @@ Yes. The confirmation email contains personal links to cancel or pick a new time
 
 = Where do the host photos come from? =
 
-From the photo chosen for each host under **Bookings → Employees**. Without one, the host's Gravatar is used, if avatars are switched on under Settings → Discussion. To hide the photos on a booking page, untick *Show the hosts' photos* on that booking page.
+From the photo chosen for each host under **Nemvo Booking → Employees**. Without one, the host's Gravatar is used, if avatars are switched on under Settings → Discussion. To hide the photos on a booking page, untick *Show the hosts' photos* on that booking page.
 
 = How do I change the colors and fonts? =
 
-Choose an accent color under **Bookings → Settings → Appearance**. For more, add a rule like this to your theme, or to **Appearance → Customize → Additional CSS**:
+Choose an accent color under **Nemvo Booking → Settings → Appearance**. For more, add a rule like this to your theme, or to **Appearance → Customize → Additional CSS**:
 
 `.nb-booking { --nb-accent: #0b5cad; --nb-font: "Inter", sans-serif; --nb-radius: 4px; }`
 
@@ -164,7 +164,7 @@ No `!important` is needed. The [Styling guide](https://github.com/nemvoit/nemvo-
 
 = How do I keep spam bots out? =
 
-The honeypot, time-to-submit check, headless browser detection and rate limit are on by default. For more protection, run Cap on your own server. The guide is in **Bookings → Settings → Spam and abuse protection**.
+The honeypot, time-to-submit check, headless browser detection and rate limit are on by default. For more protection, run Cap on your own server. The guide is in **Nemvo Booking → Settings → Spam and abuse protection**.
 
 = Which hooks are there? =
 
@@ -183,6 +183,9 @@ The actions `nemvo_booking_created`, `nemvo_booking_rescheduled`, `nemvo_booking
 
 == Changelog ==
 
+= 1.2.7 =
+* The admin menu is called Nemvo Booking (was Bookings); the Bookings list stays its first submenu. Texts that name a menu say Nemvo Booking → ….
+
 = 1.2.6 =
 * Fixed: when two visitors booked the same time while the site was slow, both could get it. A booking that can't get its turn within 15 seconds is now refused with "Several people are booking right now. Please try again in a moment." instead of going ahead unchecked. The same goes for moving a meeting.
 * If the meeting was created in Google Calendar but the booking could not be saved, the meeting is deleted again and the visitor is asked to try again, so no host is left with a meeting the site doesn't know about. Moving a meeting likewise puts it back at its old time. Both are written to the log.
@@ -193,7 +196,7 @@ The actions `nemvo_booking_created`, `nemvo_booking_rescheduled`, `nemvo_booking
 * When some of a host's checked calendars can't be read, the warning stays until they can, instead of being cleared and raised again on every availability lookup.
 
 = 1.2.4 =
-* New: hosts can add other Google accounts, for example a personal Gmail next to a work account. Busy times in their checked calendars block bookings; meetings still go into the main account. Add them under Bookings → Employees, or send the host a link. These accounts are only asked for free/busy information and their list of calendars.
+* New: hosts can add other Google accounts, for example a personal Gmail next to a work account. Busy times in their checked calendars block bookings; meetings still go into the main account. Add them under Nemvo Booking → Employees, or send the host a link. These accounts are only asked for free/busy information and their list of calendars.
 * If one of those accounts stops working, the host shows no free times until it is fixed, and you get the same email and wp-admin warning as for the main connection.
 
 = 1.2.3 =
@@ -220,6 +223,9 @@ The actions `nemvo_booking_created`, `nemvo_booking_rescheduled`, `nemvo_booking
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.2.7 =
+The admin menu is now called Nemvo Booking. Nothing else changes.
 
 = 1.2.6 =
 Prevents double bookings when two visitors book the same time while the site is slow.
