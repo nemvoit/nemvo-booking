@@ -64,6 +64,7 @@ function nemvo_booking_uninstall_site() {
 
 	delete_option( 'nemvo_booking_settings' );
 	delete_option( 'nemvo_booking_db_version' );
+	delete_option( 'nemvo_booking_calendar_alerts' );
 	// Transients (rate limits, holiday cache) have generated names, so they are found by prefix.
 	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time cleanup, no API deletes transients by prefix.
 		$wpdb->prepare(

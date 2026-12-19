@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-17T01:57:26+00:00\n"
-"Project-Id-Version: Nemvo Booking 1.2.7\n"
+"POT-Creation-Date: 2026-12-19T10:53:59+00:00\n"
+"Project-Id-Version: Nemvo Booking 1.2.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nemvo-booking\n"
 "X-Domain: nemvo-booking\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: nemvo-booking.php:3
-#: includes/admin/class-admin.php:59
+#: includes/admin/class-admin.php:60
 #: includes/class-privacy.php:72
 msgid "Nemvo Booking"
 msgstr ""
@@ -41,7 +41,7 @@ msgstr ""
 msgid "https://nemvo.eu"
 msgstr ""
 
-#: includes/admin/class-admin.php:60
+#: includes/admin/class-admin.php:61
 #: includes/admin/class-bookings-page.php:72
 #: includes/class-privacy.php:122
 #: includes/class-privacy.php:136
@@ -49,155 +49,171 @@ msgstr ""
 msgid "Bookings"
 msgstr ""
 
-#: includes/admin/class-admin.php:67
+#: includes/admin/class-admin.php:68
 #: includes/admin/class-employees-page.php:104
 msgid "Employees"
 msgstr ""
 
-#: includes/admin/class-admin.php:68
+#: includes/admin/class-admin.php:69
 #: includes/admin/class-log-page.php:39
 msgid "History log"
 msgstr ""
 
-#: includes/admin/class-admin.php:69
+#: includes/admin/class-admin.php:70
 #: includes/admin/class-settings-page.php:210
 msgid "Booking settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:69
+#: includes/admin/class-admin.php:70
 #: includes/admin/class-page-editor.php:250
 #: includes/admin/class-page-editor.php:463
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:99
+#: includes/admin/class-admin.php:100
 msgid "Copied!"
 msgstr ""
 
-#: includes/admin/class-admin.php:100
+#: includes/admin/class-admin.php:101
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/admin/class-admin.php:101
+#: includes/admin/class-admin.php:102
 msgid "Replace this email with the default text?"
 msgstr ""
 
-#: includes/admin/class-admin.php:102
+#: includes/admin/class-admin.php:103
 msgid "Choose a photo"
 msgstr ""
 
-#: includes/admin/class-admin.php:103
+#: includes/admin/class-admin.php:104
 msgid "Use this photo"
 msgstr ""
 
-#: includes/admin/class-admin.php:104
+#: includes/admin/class-admin.php:105
 msgid "Testing…"
 msgstr ""
 
-#: includes/admin/class-admin.php:105
+#: includes/admin/class-admin.php:106
 msgid "The test could not be run. Reload the page and try again."
 msgstr ""
 
-#: includes/admin/class-admin.php:123
+#: includes/admin/class-admin.php:124
 msgid "Google is not connected yet, so nothing can be booked."
 msgstr ""
 
-#: includes/admin/class-admin.php:125
+#: includes/admin/class-admin.php:126
 msgid "Follow the setup guide in Settings →"
 msgstr ""
 
-#: includes/admin/class-admin.php:130
+#: includes/admin/class-admin.php:131
 msgid "Saved."
 msgstr ""
 
-#: includes/admin/class-admin.php:131
+#: includes/admin/class-admin.php:132
 msgid "Employee added. Now connect their Google Calendar below."
 msgstr ""
 
-#: includes/admin/class-admin.php:132
+#: includes/admin/class-admin.php:133
 msgid "Deleted."
 msgstr ""
 
-#: includes/admin/class-admin.php:133
+#: includes/admin/class-admin.php:134
 msgid "Google Calendar connected."
 msgstr ""
 
-#: includes/admin/class-admin.php:134
+#: includes/admin/class-admin.php:135
 msgid "Google Calendar disconnected."
 msgstr ""
 
-#: includes/admin/class-admin.php:135
+#: includes/admin/class-admin.php:136
 msgid "Calendar list refreshed."
 msgstr ""
 
-#: includes/admin/class-admin.php:136
+#: includes/admin/class-admin.php:137
 msgid "A new connect link was created. Copy it and send it to the employee."
 msgstr ""
 
-#: includes/admin/class-admin.php:137
+#: includes/admin/class-admin.php:138
 msgid "Google account added. Busy times in its checked calendars now block bookings."
 msgstr ""
 
-#: includes/admin/class-admin.php:138
+#: includes/admin/class-admin.php:139
 msgid "Google account removed."
 msgstr ""
 
-#: includes/admin/class-admin.php:139
+#: includes/admin/class-admin.php:140
 msgid "The booking was cancelled and everyone has been notified."
 msgstr ""
 
+#. translators: 1: host name, 2: calendar names
+#: includes/admin/class-admin.php:182
+#, php-format
+msgid "Nemvo Booking: bookings with %1$s are paused because this calendar can't be read: %2$s."
+msgstr ""
+
+#. translators: %s: booking page titles
+#: includes/admin/class-admin.php:186
+#, php-format
+msgid "These booking pages show no available times until it can be read again or is unticked under \"Check for conflicts\": %s."
+msgstr ""
+
+#: includes/admin/class-admin.php:189
+msgid "Fix it under Nemvo Booking › Employees →"
+msgstr ""
+
 #. translators: %s: employee name
-#: includes/admin/class-admin.php:175
+#: includes/admin/class-admin.php:199
 #, php-format
 msgid "Bookings: the Google Calendar connection for %s is not working."
 msgstr ""
 
 #. translators: %s: booking page titles
-#: includes/admin/class-admin.php:179
+#: includes/admin/class-admin.php:203
 #, php-format
 msgid "These booking pages show no available times: %s."
 msgstr ""
 
-#: includes/admin/class-admin.php:182
+#: includes/admin/class-admin.php:206
 msgid "Reconnect →"
 msgstr ""
 
-#: includes/admin/class-admin.php:194
+#: includes/admin/class-admin.php:230
 #: includes/admin/class-settings-page.php:149
 #: includes/class-google.php:129
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/admin/class-admin.php:222
+#: includes/admin/class-admin.php:258
 msgid "Copy"
 msgstr ""
 
-#: includes/admin/class-admin.php:234
+#: includes/admin/class-admin.php:270
 msgid "Confirmed"
 msgstr ""
 
-#: includes/admin/class-admin.php:235
+#: includes/admin/class-admin.php:271
 #: includes/admin/class-bookings-page.php:190
 msgid "Cancelled"
 msgstr ""
 
-#: includes/admin/class-admin.php:236
+#: includes/admin/class-admin.php:272
 msgid "Failed"
 msgstr ""
 
-#: includes/admin/class-admin.php:237
+#: includes/admin/class-admin.php:273
 msgid "Pending"
 msgstr ""
 
-#: includes/admin/class-admin.php:238
+#: includes/admin/class-admin.php:274
 msgid "Info"
 msgstr ""
 
-#: includes/admin/class-admin.php:239
+#: includes/admin/class-admin.php:275
 msgid "Warning"
 msgstr ""
 
-#: includes/admin/class-admin.php:240
+#: includes/admin/class-admin.php:276
 #: includes/admin/class-employees-page.php:165
 #: includes/admin/class-employees-page.php:171
 #: includes/admin/class-employees-page.php:355
@@ -1766,6 +1782,97 @@ msgstr ""
 msgid "No"
 msgstr ""
 
+#: includes/class-calendar-alerts.php:196
+msgid "primary calendar"
+msgstr ""
+
+#: includes/class-calendar-alerts.php:215
+msgid "Google can't find this calendar for this Google account. It may have been deleted, or it is no longer shared with the account."
+msgstr ""
+
+#: includes/class-calendar-alerts.php:219
+msgid "Google had a problem on its side while reading this calendar. This usually passes by itself."
+msgstr ""
+
+#: includes/class-calendar-alerts.php:222
+msgid "Google could not read this calendar."
+msgstr ""
+
+#. translators: 1: explanation, 2: Google's short error code, e.g. notFound
+#: includes/class-calendar-alerts.php:226
+#, php-format
+msgid "%1$s (Google's code: %2$s)"
+msgstr ""
+
+#. translators: 1: site name, 2: host name
+#: includes/class-calendar-alerts.php:245
+#, php-format
+msgid "[%1$s] Nemvo Booking can't read a calendar of %2$s"
+msgstr ""
+
+#. translators: 1: calendar name, 2: host name
+#: includes/class-calendar-alerts.php:252
+#, php-format
+msgid "Nemvo Booking can't read the calendar %1$s of %2$s."
+msgstr ""
+
+#. translators: %s: Google account email
+#: includes/class-calendar-alerts.php:258
+#, php-format
+msgid "It is in the Google account %s, which is only checked for conflicts."
+msgstr ""
+
+#: includes/class-calendar-alerts.php:261
+msgid "What went wrong:"
+msgstr ""
+
+#. translators: %s: host name
+#: includes/class-calendar-alerts.php:264
+#, php-format
+msgid "To prevent double bookings, booking pages offer no times with %s until this calendar can be read again or is unticked."
+msgstr ""
+
+#: includes/class-calendar-alerts.php:266
+msgid "Booking pages paused:"
+msgstr ""
+
+#: includes/class-calendar-alerts.php:270
+#: includes/class-employees.php:373
+msgid "How to fix it"
+msgstr ""
+
+#. translators: %s: host name
+#: includes/class-calendar-alerts.php:272
+#, php-format
+msgid "Open Nemvo Booking › Employees and edit %s. Under \"Check for conflicts\", untick this calendar, or make sure the Google account can read it again (for example, share it with the account again) and click \"Refresh calendar list\"."
+msgstr ""
+
+#: includes/class-calendar-alerts.php:275
+msgid "This email goes to every administrator of this site. While the calendar can't be read, it is sent again at most once a day. You get one more email when the calendar can be read again."
+msgstr ""
+
+#. translators: 1: site name, 2: host name
+#: includes/class-calendar-alerts.php:293
+#, php-format
+msgid "[%1$s] Nemvo Booking can read a calendar of %2$s again"
+msgstr ""
+
+#. translators: 1: calendar name, 2: host name
+#: includes/class-calendar-alerts.php:299
+#, php-format
+msgid "Nemvo Booking can read the calendar %1$s of %2$s again. Bookings with this host are open again."
+msgstr ""
+
+#. translators: %s: Google account email
+#: includes/class-calendar-alerts.php:305
+#, php-format
+msgid "It is in the Google account %s."
+msgstr ""
+
+#: includes/class-calendar-alerts.php:308
+msgid "This email goes to every administrator of this site. Nothing needs to be done."
+msgstr ""
+
 #. translators: 1: site name, 2: employee name
 #: includes/class-employees.php:359
 #, php-format
@@ -1786,10 +1893,6 @@ msgstr ""
 #: includes/class-employees.php:372
 #, php-format
 msgid "Google said: %s"
-msgstr ""
-
-#: includes/class-employees.php:373
-msgid "How to fix it"
 msgstr ""
 
 #. translators: %s: employee name

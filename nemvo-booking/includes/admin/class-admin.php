@@ -8,6 +8,7 @@
 namespace NemvoBooking\Admin;
 
 use NemvoBooking\Accounts;
+use NemvoBooking\Calendar_Alerts;
 use NemvoBooking\Employees;
 use NemvoBooking\Google;
 use NemvoBooking\Pages;
@@ -158,14 +159,37 @@ class Admin {
 			if ( ! Employees::is_connected( $employee ) ) {
 				continue;
 			}
-			$broken = $employee['last_error'] ? array( $employee['name'] ) : array();
+			$broken = self::connection_broken( $employee ) ? array( $employee['name'] ) : array();
 			foreach ( Accounts::for_employee( $employee['id'] ) as $account ) {
-				if ( $account['last_error'] ) {
+				if ( self::connection_broken( $account ) ) {
 					$broken[] = Accounts::label( $account, $employee );
 				}
 			}
-			$pages = $broken ? Employees::page_titles( $employee ) : array();
+			$unreadable = array();
+			foreach ( Calendar_Alerts::for_employee( $employee['id'] ) as $entry ) {
+				$connection   = Calendar_Alerts::connection_of( $entry );
+				$unreadable[] = $connection ? Calendar_Alerts::calendar_label( $connection, $entry['calendar'] ) : $entry['calendar'];
+			}
+			$pages = $broken || $unreadable ? Employees::page_titles( $employee ) : array();
 			if ( ! $pages ) {
+				continue;
+			}
+			if ( $unreadable ) {
+				printf(
+					'<div class="notice notice-error"><p><strong>%1$s</strong> %2$s <a href="%3$s">%4$s</a></p></div>',
+					esc_html(
+						/* translators: 1: host name, 2: calendar names */
+						sprintf( __( 'Nemvo Booking: bookings with %1$s are paused because this calendar can\'t be read: %2$s.', 'nemvo-booking' ), $employee['name'], implode( ', ', $unreadable ) )
+					),
+					esc_html(
+						/* translators: %s: booking page titles */
+						sprintf( __( 'These booking pages show no available times until it can be read again or is unticked under "Check for conflicts": %s.', 'nemvo-booking' ), implode( ', ', $pages ) )
+					),
+					esc_url( admin_url( 'admin.php?page=nemvo-booking-employees&edit=' . $employee['id'] ) ),
+					esc_html__( 'Fix it under Nemvo Booking › Employees →', 'nemvo-booking' )
+				);
+			}
+			if ( ! $broken ) {
 				continue;
 			}
 			printf(
@@ -182,6 +206,18 @@ class Admin {
 				esc_html__( 'Reconnect →', 'nemvo-booking' )
 			);
 		}
+	}
+
+	/**
+	 * Whether an employee's or account's Google connection itself is broken. An unreadable
+	 * calendar is also kept as the connection's error, but has its own warning.
+	 *
+	 * @param array $connection Employee or account.
+	 * @return bool
+	 */
+	private static function connection_broken( array $connection ): bool {
+		$error = (string) $connection['last_error'];
+		return '' !== $error && 0 !== strpos( $error, 'Cannot read calendar(s):' );
 	}
 
 	/**

@@ -25,7 +25,7 @@ Requires WordPress 6.2 or later and PHP 7.4 or later. MIT licensed.
 - **A Monday-first month calendar** with optional ISO week numbers. Times are shown in the visitor's own time zone.
 - **Emails you can edit:** booking, reschedule and cancellation emails for bookers, guests and hosts. Each one has its own subject and text with placeholders, and can be switched off. After booking, visitors see a thank-you message, or are sent to a page of your choice.
 - **Rescheduling and cancelling:** the booker gets personal links in the confirmation email. Rescheduling moves the same calendar event, so the Meet link stays the same, and everyone gets the updated invitation. Admins can also reschedule or cancel from the booking in wp-admin. Rescheduling can be switched off per booking page.
-- **Connection alerts:** if a host's Google access stops working (password changed, access revoked, app left in Testing mode, calendar deleted), the admin and the host get one email with a reconnect link, and a warning shows in wp-admin until it's fixed. Connections are also checked daily, so problems are caught even without visitors.
+- **Connection alerts:** if a host's Google access stops working (password changed, access revoked, app left in Testing mode, calendar deleted), the admin and the host get one email with a reconnect link, and a warning shows in wp-admin until it's fixed. If one of a host's checked calendars can't be read, bookings with that host pause and every administrator gets an email when it starts and when it ends. Connections are also checked daily, so problems are caught even without visitors.
 - **GDPR:**
   - Optional consent checkbox linking to your privacy policy. The time of consent is stored.
   - Personal data is deleted automatically a set number of days after the meeting (365 by default).
@@ -292,6 +292,12 @@ nemvo-booking/
 ```
 
 ## Changelog
+
+### 1.2.8
+
+- A host with any unreadable conflict calendar (a per-calendar `errors` entry in Google's free/busy answer) now counts as unavailable, like an unreadable account: `Google::busy_times()` returns the `freebusy` error whenever a calendar fails, not only when all of them do. The error is kept in the connection's `last_error` without the connection alert email.
+- New class `NemvoBooking\Calendar_Alerts` emails every user with the administrator role (this site's administrators on multisite; the site's admin email if there are none) when a calendar can't be read, at most once per calendar per 24 hours while it lasts, and once when it can be read again. State in the option `nemvo_booking_calendar_alerts` (not autoloaded; keyed by host, account and calendar; pruned daily, deleted on uninstall). Log events `google.calendar_unreadable`, `google.calendar_readable`, `google.calendar_unchecked`.
+- The wp-admin warning names the unreadable calendars and the paused booking pages.
 
 ### 1.2.7
 

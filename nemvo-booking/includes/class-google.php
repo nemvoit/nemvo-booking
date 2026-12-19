@@ -499,7 +499,8 @@ class Google {
 	/**
 	 * Busy intervals across the employee's conflict calendars, in their main Google account and
 	 * every extra account. Google's free/busy only reports events marked "Busy", so free all-day
-	 * events don't block. If any account can't be read the employee counts as unavailable.
+	 * events don't block. If any account or checked calendar can't be read the employee counts
+	 * as unavailable, so nobody books over a meeting that couldn't be seen.
 	 *
 	 * @param array $employee Employee.
 	 * @param int   $from     Range start (Unix timestamp).
@@ -552,28 +553,43 @@ class Google {
 			return $data;
 		}
 
-		$busy   = array();
-		$failed = array();
+		$busy     = array();
+		$failed   = array();
+		$readable = array();
 		foreach ( $data['calendars'] ?? array() as $id => $cal ) {
 			if ( ! empty( $cal['errors'] ) ) {
-				$failed[] = $id;
+				$failed[ (string) $id ] = (string) ( $cal['errors'][0]['reason'] ?? '' );
 				continue;
 			}
+			$readable[] = (string) $id;
 			foreach ( $cal['busy'] ?? array() as $b ) {
 				$busy[] = array( (int) strtotime( $b['start'] ), (int) strtotime( $b['end'] ) );
 			}
 		}
+		// Emails every administrator when a calendar can't be read, and when it can again.
+		Calendar_Alerts::check( $connection, $calendars, $failed, $readable );
 		if ( $failed ) {
-			$error = new \WP_Error( 'freebusy', 'Cannot read calendar(s): ' . implode( ', ', $failed ) . '. Check the calendars selected under Employees.', array( 'status' => 404 ) );
-			self::report_problem( $connection, $error );
-			if ( count( $failed ) >= count( $calendars ) ) {
-				return $error;
-			}
-		} else {
-			// Only now: clearing the error before a calendar fails again would alert on every lookup.
-			self::report_ok( $connection );
+			// Any unreadable calendar pauses the host: a meeting in it could otherwise be booked over.
+			$error = new \WP_Error( 'freebusy', 'Cannot read calendar(s): ' . implode( ', ', array_keys( $failed ) ) . '. Bookings with this host are paused until they can be read or are unticked under Nemvo Booking › Employees.', array( 'status' => 404 ) );
+			self::note_problem( $connection, $error->get_error_message() );
+			return $error;
 		}
+		// Only now: clearing the error before a calendar fails again would flap on every lookup.
+		self::report_ok( $connection );
 		return $busy;
+	}
+
+	/**
+	 * Records an unreadable calendar as the connection's error, for the warnings in wp-admin,
+	 * without the connection alert email: Calendar_Alerts sends its own emails for calendars.
+	 *
+	 * @param array  $connection Employee or account.
+	 * @param string $message    Error text.
+	 */
+	private static function note_problem( array $connection, string $message ) {
+		if ( (string) ( $connection['last_error'] ?? '' ) !== $message ) {
+			self::persist( $connection, array( 'last_error' => $message ) );
+		}
 	}
 
 	/**

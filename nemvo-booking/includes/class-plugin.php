@@ -27,6 +27,7 @@ class Plugin {
 		Privacy::init();
 
 		add_action( 'nemvo_booking_daily', array( Log::class, 'cleanup' ) );
+		add_action( 'nemvo_booking_daily', array( Calendar_Alerts::class, 'prune' ) );
 		add_action( 'nemvo_booking_daily', array( Employees::class, 'health_check' ) );
 
 		if ( is_admin() ) {
