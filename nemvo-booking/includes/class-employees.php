@@ -381,6 +381,7 @@ class Employees {
 		if ( ! $recipients ) {
 			$recipients = array( get_option( 'admin_email' ) );
 		}
+		$recipients = Calendar_Alerts::filtered( $recipients, 'connection' );
 		if ( Settings::get( 'alert_employee' ) ) {
 			$recipients[] = $employee['email'];
 		}

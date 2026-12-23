@@ -293,6 +293,10 @@ nemvo-booking/
 
 ## Changelog
 
+### 1.2.9
+
+- New filter `nemvo_booking_alert_recipients` (`$emails`, `$type`: `calendar` or `connection`) for who gets the alerts; an empty array sends none. The affected host's own copy (*Also email the affected employee*) is not part of it. The settings screen says so when a plugin uses it.
+
 ### 1.2.8
 
 - A host with any unreadable conflict calendar (a per-calendar `errors` entry in Google's free/busy answer) now counts as unavailable, like an unreadable account: `Google::busy_times()` returns the `freebusy` error whenever a calendar fails, not only when all of them do. The error is kept in the connection's `last_error` without the connection alert email.

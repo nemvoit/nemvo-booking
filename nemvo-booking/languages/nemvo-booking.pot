@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T10:53:59+00:00\n"
-"Project-Id-Version: Nemvo Booking 1.2.8\n"
+"POT-Creation-Date: 2026-12-23T14:04:27+00:00\n"
+"Project-Id-Version: Nemvo Booking 1.2.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nemvo-booking\n"
 "X-Domain: nemvo-booking\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -837,7 +837,7 @@ msgid "The opening hours above are in this time zone. Visitors see times convert
 msgstr ""
 
 #: includes/admin/class-page-editor.php:242
-#: includes/admin/class-settings-page.php:443
+#: includes/admin/class-settings-page.php:446
 msgid "Public holidays"
 msgstr ""
 
@@ -852,7 +852,7 @@ msgid "Which countries' holidays are used is set in %s. Closed dates from the se
 msgstr ""
 
 #: includes/admin/class-page-editor.php:268
-#: includes/admin/class-settings-page.php:433
+#: includes/admin/class-settings-page.php:436
 msgid "Text"
 msgstr ""
 
@@ -1284,7 +1284,7 @@ msgid "Client secret"
 msgstr ""
 
 #: includes/admin/class-settings-page.php:332
-#: includes/admin/class-settings-page.php:646
+#: includes/admin/class-settings-page.php:649
 msgid "Saved – leave empty to keep it"
 msgstr ""
 
@@ -1314,413 +1314,417 @@ msgstr ""
 msgid "If an employee's Google connection stops working (password changed, access removed, app still in Testing mode, calendar deleted…), their booking pages show no times. An email is sent here once when that happens, with a link to reconnect. Separate several addresses with commas. Empty = the site admin email. The connection is also checked once a day, and a warning is shown in wp-admin until it is fixed."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:355
+#: includes/admin/class-settings-page.php:356
+msgid "Another plugin on this site can decide who gets these alerts. If it does, the addresses here are not used."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:358
 msgid "Also email the affected employee (they can reconnect themselves with the link)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:362
+#: includes/admin/class-settings-page.php:365
 msgid "2. Calendar invitations"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:363
+#: includes/admin/class-settings-page.php:366
 msgid "Every booking creates an event with a Google Meet link in the organizing host's calendar. Everyone receives exactly one email per booking, change or cancellation: the one with the calendar invitation. Choose who sends it:"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:367
+#: includes/admin/class-settings-page.php:370
 msgid "Sent by Google Calendar (recommended)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:368
+#: includes/admin/class-settings-page.php:371
 msgid "Google emails the invitation from the organizing host's calendar to the booker, guests and other hosts, with the Meet link, time and the invitation text below. Updates and cancellations also come from Google. Accept/decline answers show up in the host's calendar. WordPress only emails the organizing host (Google doesn't notify the organizer of their own event), using the host emails below."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:372
+#: includes/admin/class-settings-page.php:375
 msgid "Sent by WordPress"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:373
+#: includes/admin/class-settings-page.php:376
 msgid "Google sends nothing. Instead, each person gets one of the emails below with the invitation (.ics) attached, which Gmail, Outlook and Apple Mail show with Accept/Decline buttons. Use this if you want all email to come from this website and to fully control the wording. Make sure WordPress can send email reliably (e.g. with WP Mail SMTP)."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:378
+#: includes/admin/class-settings-page.php:381
 msgid "Invitation text"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:381
+#: includes/admin/class-settings-page.php:384
 msgid "The description of the calendar event, shown in the invitation email and in everyone's calendar. When Google sends the invitations, this is all the booker receives, so keep the answers and the links here. Plain text; links become clickable. The same placeholders as in the emails below work here (e.g. {answers}, {reschedule_link}, {cancel_link}, {company}); the line with {reschedule_link} is left out on booking pages where rescheduling is off. The event title is set per booking page."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:388
+#: includes/admin/class-settings-page.php:391
 msgid "3. Emails"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:389
+#: includes/admin/class-settings-page.php:392
 msgid "These emails are sent by WordPress (wp_mail). You can change the sender, switch each email on or off, and edit subjects and texts. Basic HTML such as <strong> and <a> is allowed in the texts; line breaks are kept and links become clickable."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:393
+#: includes/admin/class-settings-page.php:396
 msgid "Invitations are currently sent by Google, so only the three \"(to hosts)\" emails are used, and only for the organizing host. Switch to \"Sent by WordPress\" above to use all of them."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:394
+#: includes/admin/class-settings-page.php:397
 msgid "Invitations are currently sent by WordPress: every email below is used, each with the invitation attached (except to the organizing host, who already has the event)."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:399
+#: includes/admin/class-settings-page.php:402
 msgid "Sender name"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:403
+#: includes/admin/class-settings-page.php:406
 msgid "Sender email"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:406
+#: includes/admin/class-settings-page.php:409
 msgid "Leave empty to use the WordPress default. Use an address on your own domain so emails aren't marked as spam. Replies go to the host (for booker emails) or the booker (for host emails)."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:407
+#: includes/admin/class-settings-page.php:410
 msgid "All email is sent with wp_mail(), so mail plugins such as WP Mail SMTP are used automatically – nothing to configure here. If WP Mail SMTP's \"Force From Email\"/\"Force From Name\" is on, its sender wins over the fields above."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:413
+#: includes/admin/class-settings-page.php:416
 msgid "Available placeholders"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:428
+#: includes/admin/class-settings-page.php:431
 msgid "With Google invitations: only to the organizing host."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:428
+#: includes/admin/class-settings-page.php:431
 msgid "Only used when invitations are sent by WordPress."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:429
+#: includes/admin/class-settings-page.php:432
 msgid "Restore default"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:431
+#: includes/admin/class-settings-page.php:434
 msgid "Subject"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:440
+#: includes/admin/class-settings-page.php:443
 msgid "4. Public holidays and closed days"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:446
+#: includes/admin/class-settings-page.php:449
 msgid "Countries"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:451
+#: includes/admin/class-settings-page.php:454
 msgid "Tick every country whose public holidays should close your booking pages, e.g. where you and your colleagues live. Booking pages with \"Closed on public holidays\" are then closed on all of them. Holidays are read from Google's public holiday calendars through a connected employee's account and cached for a day."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:452
+#: includes/admin/class-settings-page.php:455
 msgid "Other Google calendars"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:454
+#: includes/admin/class-settings-page.php:457
 msgid "Optional. One calendar ID per line – another country's holiday calendar, or a shared company calendar with all-day \"closed\" events. Find a calendar's ID in Google Calendar under Settings → (calendar) → Integrate calendar."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:455
+#: includes/admin/class-settings-page.php:458
 msgid "Also close on observances (e.g. Christmas Eve, Midsummer Eve, New Year's Eve)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:459
+#: includes/admin/class-settings-page.php:462
 msgid "Closed dates"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:462
+#: includes/admin/class-settings-page.php:465
 msgid "Extra days when nobody can be booked on any booking page. One date (YYYY-MM-DD) or range (YYYY-MM-DD - YYYY-MM-DD) per line; text after the date is ignored and can be used as a note. For one person's vacation, simply add a \"Busy\" event to their Google Calendar instead."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:469
+#: includes/admin/class-settings-page.php:472
 msgid "5. Privacy (GDPR)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:472
+#: includes/admin/class-settings-page.php:475
 msgid "Consent checkbox"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:474
+#: includes/admin/class-settings-page.php:477
 msgid "Visitors must tick a checkbox before booking"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:479
+#: includes/admin/class-settings-page.php:482
 msgid "{privacy_policy} becomes a link to your privacy policy page, {site_name} your site name. The time of consent is saved with each booking."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:481
+#: includes/admin/class-settings-page.php:484
 msgid "View privacy policy page"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:483
+#: includes/admin/class-settings-page.php:486
 msgid "No privacy policy page is set yet –"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:483
+#: includes/admin/class-settings-page.php:486
 msgid "choose one under Settings → Privacy"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:490
+#: includes/admin/class-settings-page.php:493
 msgid "Delete personal data"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:492
+#: includes/admin/class-settings-page.php:495
 msgid "days after the meeting"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:493
+#: includes/admin/class-settings-page.php:496
 msgid "Names, emails, answers, guests and IP addresses are then removed from the booking and its history log; the time, booking page and hosts are kept for statistics. Runs once a day. 0 keeps data until deleted by hand. Events in Google Calendar are not touched."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:497
+#: includes/admin/class-settings-page.php:500
 msgid "Requests from visitors"
 msgstr ""
 
 #. translators: 1: link to export tool, 2: link to erase tool, 3: link to policy guide
-#: includes/admin/class-settings-page.php:503
+#: includes/admin/class-settings-page.php:506
 #, php-format
 msgid "If someone asks for their data, use WordPress's %1$s or %2$s tools with their email address – bookings (as booker or guest) are included. Suggested text for your privacy policy is available in the %3$s."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:504
+#: includes/admin/class-settings-page.php:507
 msgid "Export Personal Data"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:505
+#: includes/admin/class-settings-page.php:508
 msgid "Erase Personal Data"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:506
+#: includes/admin/class-settings-page.php:509
 msgid "privacy policy guide"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:516
+#: includes/admin/class-settings-page.php:519
 msgid "6. Spam and abuse protection"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:517
+#: includes/admin/class-settings-page.php:520
 msgid "Every booking creates a real calendar event and sends emails, so it is worth keeping bots out. The checks below are combined; blocked attempts are listed in the History log as \"spam.blocked\" so you can see what is caught."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:520
+#: includes/admin/class-settings-page.php:523
 msgid "Honeypot"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:522
+#: includes/admin/class-settings-page.php:525
 msgid "Add a hidden field that people never see but simple bots fill in"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:526
+#: includes/admin/class-settings-page.php:529
 msgid "Time-to-submit check"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:528
+#: includes/admin/class-settings-page.php:531
 msgid "seconds"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:529
+#: includes/admin/class-settings-page.php:532
 msgid "Reject bookings sent faster than this after the calendar loaded. People need far longer to pick a time and fill in the form; scripts don't. The start time is signed by the server, so it can't be faked and works with page caching. 0 turns the check off."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:533
+#: includes/admin/class-settings-page.php:536
 msgid "Headless browser detection"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:535
+#: includes/admin/class-settings-page.php:538
 msgid "Block automated browsers and scripts"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:536
+#: includes/admin/class-settings-page.php:539
 msgid "Looks for signs of automation such as navigator.webdriver, \"HeadlessChrome\", Puppeteer/Playwright/Selenium, and HTTP libraries like curl or python-requests. Works without Cap. If you use Cap, also enable \"block automated browsers\" on the Cap site key – it runs a deeper check inside the browser."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:540
+#: includes/admin/class-settings-page.php:543
 msgid "Rate limit"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:542
+#: includes/admin/class-settings-page.php:545
 msgid "booking attempts per IP address per hour"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:543
+#: includes/admin/class-settings-page.php:546
 msgid "0 turns the limit off. Behind a proxy or CDN, make sure WordPress sees the visitor's real IP address (REMOTE_ADDR), otherwise everyone shares one limit."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:547
+#: includes/admin/class-settings-page.php:550
 msgid "Blocklist"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:550
+#: includes/admin/class-settings-page.php:553
 msgid "One entry per line: an email address, a domain (also blocks its subdomains) or an IP address. Lines starting with # are ignored."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:555
+#: includes/admin/class-settings-page.php:558
 msgid "Cap – self-hosted proof-of-work CAPTCHA"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:556
+#: includes/admin/class-settings-page.php:559
 msgid "Cap makes the visitor's browser solve a small computational puzzle (usually under a second) before booking. There are no images to click, no cookies and no third-party tracking. It runs as two Docker containers on your own server: Cap itself and Valkey, which Cap uses for storage."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:559
+#: includes/admin/class-settings-page.php:562
 msgid "How to run Cap"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:562
+#: includes/admin/class-settings-page.php:565
 msgid "On a server with Docker, create a folder with a file named docker-compose.yml containing:"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:571
+#: includes/admin/class-settings-page.php:574
 msgid "replace-with-a-random-string-of-at-least-32-characters"
 msgstr ""
 
 #. translators: %s: command
-#: includes/admin/class-settings-page.php:595
+#: includes/admin/class-settings-page.php:598
 #, php-format
 msgid "Generate the admin key with e.g. %s. It is the password for Cap's dashboard."
 msgstr ""
 
 #. translators: 1: command, 2: command
-#: includes/admin/class-settings-page.php:604
+#: includes/admin/class-settings-page.php:607
 #, php-format
 msgid "Start it with %1$s. Check that both containers run with %2$s."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:610
+#: includes/admin/class-settings-page.php:613
 msgid "Cap only has to be reachable from WordPress, e.g. as http://cap:3000 when WordPress runs in the same Docker network. Visitors' browsers talk to this site, and WordPress passes their requests on to Cap. If you prefer, you can also make Cap reachable over HTTPS from the internet (e.g. https://cap.example.com through your reverse proxy) and enter that as the public address, so browsers talk to Cap directly."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:611
+#: includes/admin/class-settings-page.php:614
 msgid "Open Cap's dashboard on port 3000 (e.g. through an SSH tunnel, or at its public address), log in with the admin key and create a site key. Copy the site key and its secret key (the secret is shown once). In the site key's settings: keep \"instrumentation challenges\" on, and turn on \"block automated browsers\" for Cap's own headless browser detection. If browsers talk to Cap directly, you can also restrict the key to your site's domain (CORS origins). You can tune the difficulty too."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:612
+#: includes/admin/class-settings-page.php:615
 msgid "Fill in the fields below, click \"Test connection\", then tick \"Use Cap\" and save. The connection is also tested when you save."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:614
+#: includes/admin/class-settings-page.php:617
 msgid "To update Cap later: docker compose pull && docker compose up -d. If the dashboard isn't reachable, Cap's documentation suggests adding network_mode: \"host\" to the cap service."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:619
+#: includes/admin/class-settings-page.php:622
 msgid "Use Cap"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:621
+#: includes/admin/class-settings-page.php:624
 msgid "Require a solved Cap challenge for every booking"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:622
+#: includes/admin/class-settings-page.php:625
 msgid "If Cap can't be reached, bookings are refused (and an error is logged), so keep the Cap server running while this is enabled."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:626
+#: includes/admin/class-settings-page.php:629
 msgid "Cap server"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:629
+#: includes/admin/class-settings-page.php:632
 msgid "The address of your Cap server as WordPress reaches it, without the site key – e.g. http://cap:3000 when WordPress runs in the same Docker network."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:633
+#: includes/admin/class-settings-page.php:636
 msgid "Public Cap address (optional)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:636
+#: includes/admin/class-settings-page.php:639
 msgid "Only if visitors' browsers should talk to Cap directly instead of through WordPress. It must be https:// when the site is."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:640
+#: includes/admin/class-settings-page.php:643
 msgid "Site key"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:644
+#: includes/admin/class-settings-page.php:647
 msgid "Secret key"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:647
+#: includes/admin/class-settings-page.php:650
 msgid "The site key's secret – not the dashboard admin key."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:653
+#: includes/admin/class-settings-page.php:656
 msgid "Test connection"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:655
+#: includes/admin/class-settings-page.php:658
 msgid "Checks that WordPress reaches the Cap server and that it accepts the site key and secret key, using the values above before you save."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:659
+#: includes/admin/class-settings-page.php:662
 msgid "Widget"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:662
+#: includes/admin/class-settings-page.php:665
 msgid "Visible"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:662
+#: includes/admin/class-settings-page.php:665
 msgid "An \"I'm a human\" box above the booking button that the visitor clicks."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:663
+#: includes/admin/class-settings-page.php:666
 msgid "Invisible"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:663
+#: includes/admin/class-settings-page.php:666
 msgid "The puzzle is solved in the background when the visitor clicks \"Confirm booking\"."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:671
+#: includes/admin/class-settings-page.php:674
 msgid "7. Appearance"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:674
+#: includes/admin/class-settings-page.php:677
 msgid "Accent color"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:677
+#: includes/admin/class-settings-page.php:680
 msgid "Used for buttons, available dates and times in the booking calendar, and the line at the top of emails."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:681
+#: includes/admin/class-settings-page.php:684
 msgid "Time format"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:689
+#: includes/admin/class-settings-page.php:692
 msgid "Week numbers"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:690
+#: includes/admin/class-settings-page.php:693
 msgid "Show ISO week numbers in the date picker"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:696
+#: includes/admin/class-settings-page.php:699
 msgid "8. Data"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:699
+#: includes/admin/class-settings-page.php:702
 msgid "Keep history log for"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:701
+#: includes/admin/class-settings-page.php:704
 msgid "days"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:702
+#: includes/admin/class-settings-page.php:705
 msgid "Older log entries are deleted automatically. 0 keeps them forever. Bookings themselves are never deleted automatically."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:706
+#: includes/admin/class-settings-page.php:709
 msgid "Uninstall"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:707
+#: includes/admin/class-settings-page.php:710
 msgid "Delete all bookings, employees, booking pages, log and settings when the plugin is deleted"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:712
+#: includes/admin/class-settings-page.php:715
 msgid "Save settings"
 msgstr ""
 
@@ -1848,7 +1852,7 @@ msgid "Open Nemvo Booking › Employees and edit %s. Under \"Check for conflicts
 msgstr ""
 
 #: includes/class-calendar-alerts.php:275
-msgid "This email goes to every administrator of this site. While the calendar can't be read, it is sent again at most once a day. You get one more email when the calendar can be read again."
+msgid "While the calendar can't be read, it is sent again at most once a day. You get one more email when the calendar can be read again."
 msgstr ""
 
 #. translators: 1: site name, 2: host name
@@ -1870,7 +1874,7 @@ msgid "It is in the Google account %s."
 msgstr ""
 
 #: includes/class-calendar-alerts.php:308
-msgid "This email goes to every administrator of this site. Nothing needs to be done."
+msgid "Nothing needs to be done."
 msgstr ""
 
 #. translators: 1: site name, 2: employee name

@@ -272,7 +272,7 @@ class Calendar_Alerts {
 		$html .= esc_html( sprintf( __( 'Open Nemvo Booking › Employees and edit %s. Under "Check for conflicts", untick this calendar, or make sure the Google account can read it again (for example, share it with the account again) and click "Refresh calendar list".', 'nemvo-booking' ), $host ) ) . '<br>';
 		$url   = admin_url( 'admin.php?page=nemvo-booking-employees&edit=' . (int) $employee['id'] );
 		$html .= '<a href="' . esc_url( $url ) . '">' . esc_html( $url ) . '</a></p>';
-		$html .= '<p style="color:#6b7280;font-size:13px">' . esc_html__( 'This email goes to every administrator of this site. While the calendar can\'t be read, it is sent again at most once a day. You get one more email when the calendar can be read again.', 'nemvo-booking' ) . '</p>';
+		$html .= '<p style="color:#6b7280;font-size:13px">' . esc_html__( 'While the calendar can\'t be read, it is sent again at most once a day. You get one more email when the calendar can be read again.', 'nemvo-booking' ) . '</p>';
 
 		self::deliver( $subject, $html );
 	}
@@ -305,7 +305,7 @@ class Calendar_Alerts {
 			$html .= ' ' . esc_html( sprintf( __( 'It is in the Google account %s.', 'nemvo-booking' ), $account['google_email'] ) );
 		}
 		$html .= '</p>';
-		$html .= '<p style="color:#6b7280;font-size:13px">' . esc_html__( 'This email goes to every administrator of this site. Nothing needs to be done.', 'nemvo-booking' ) . '</p>';
+		$html .= '<p style="color:#6b7280;font-size:13px">' . esc_html__( 'Nothing needs to be done.', 'nemvo-booking' ) . '</p>';
 
 		self::deliver( $subject, $html );
 	}
@@ -339,7 +339,27 @@ class Calendar_Alerts {
 		if ( ! $emails ) {
 			$emails = array_filter( array( (string) get_option( 'admin_email' ) ), 'is_email' );
 		}
-		return array_values( array_unique( array_map( 'strtolower', $emails ) ) );
+		return self::filtered( array_values( array_unique( array_map( 'strtolower', $emails ) ) ), 'calendar' );
+	}
+
+	/**
+	 * Lets another plugin decide who gets an alert.
+	 *
+	 * @param string[] $emails Addresses.
+	 * @param string   $type   calendar or connection.
+	 * @return string[]
+	 */
+	public static function filtered( array $emails, string $type ): array {
+		/**
+		 * Filters who gets Nemvo Booking's alerts (since 1.2.9). An empty array sends none.
+		 *
+		 * @param string[] $emails Email addresses.
+		 * @param string   $type   calendar: a host's calendar can't be read, or can be again.
+		 *                         connection: a host's Google connection stopped working (the host's own
+		 *                         copy is not in the list, that is the setting under Connection alerts).
+		 */
+		$emails = apply_filters( 'nemvo_booking_alert_recipients', $emails, $type );
+		return array_values( array_unique( array_filter( is_array( $emails ) ? $emails : array(), 'is_email' ) ) );
 	}
 
 	/**

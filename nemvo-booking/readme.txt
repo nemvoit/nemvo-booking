@@ -4,7 +4,7 @@ Tags: booking, appointments, scheduling, google calendar, google meet
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.8
+Stable tag: 1.2.9
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -183,6 +183,9 @@ The actions `nemvo_booking_created`, `nemvo_booking_rescheduled`, `nemvo_booking
 
 == Changelog ==
 
+= 1.2.9 =
+* New: the filter `nemvo_booking_alert_recipients` lets another plugin decide who gets the alerts about a host's calendar or Google connection. Without it nothing changes.
+
 = 1.2.8 =
 * Changed: when one of a host's checked calendars can't be read, bookings with that host are paused until it can be read again or is unticked under Nemvo Booking › Employees. Before, times from the host's other calendars were still offered, so a visitor could book over a meeting in the unreadable calendar.
 * New: every administrator of the site gets an email when a calendar can't be read, naming the host, the calendar and what went wrong, with a link to fix it. While it lasts, the email is repeated at most once a day; one more email says when the calendar can be read again.
@@ -228,6 +231,9 @@ The actions `nemvo_booking_created`, `nemvo_booking_rescheduled`, `nemvo_booking
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.2.9 =
+A filter for who gets the alerts. Nothing changes without it.
 
 = 1.2.8 =
 Pauses bookings with a host while one of their calendars can't be read, and emails the site's administrators when that starts and ends.

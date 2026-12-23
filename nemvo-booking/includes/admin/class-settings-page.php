@@ -352,6 +352,9 @@ class Settings_Page {
 							<td>
 								<input type="text" id="nb-alert-email" class="regular-text" name="<?php echo esc_attr( self::name( 'alert_email' ) ); ?>" value="<?php echo esc_attr( $s['alert_email'] ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
 								<p class="description"><?php esc_html_e( 'If an employee\'s Google connection stops working (password changed, access removed, app still in Testing mode, calendar deleted…), their booking pages show no times. An email is sent here once when that happens, with a link to reconnect. Separate several addresses with commas. Empty = the site admin email. The connection is also checked once a day, and a warning is shown in wp-admin until it is fixed.', 'nemvo-booking' ); ?></p>
+								<?php if ( has_filter( 'nemvo_booking_alert_recipients' ) ) : ?>
+									<p class="description"><strong><?php esc_html_e( 'Another plugin on this site can decide who gets these alerts. If it does, the addresses here are not used.', 'nemvo-booking' ); ?></strong></p>
+								<?php endif; ?>
 								<label><input type="checkbox" name="<?php echo esc_attr( self::name( 'alert_employee' ) ); ?>" value="1" <?php checked( $s['alert_employee'] ); ?>> <?php esc_html_e( 'Also email the affected employee (they can reconnect themselves with the link)', 'nemvo-booking' ); ?></label>
 							</td>
 						</tr>
